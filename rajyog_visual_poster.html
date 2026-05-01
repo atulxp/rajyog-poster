@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajyog | Digital Fitness Ecosystem Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0d1b2e;
+  --teal:   #00c2b2;
+  --teal2:  #00897b;
+  --gold:   #f5a623;
+  --coral:  #e84545;
+  --mint:   #e0f7f5;
+  --cream:  #fffdf8;
+  --slate:  #3d4f63;
+  --muted:  #8899aa;
+  --border: #d8e4ee;
+  --white:  #ffffff;
+  --green:  #27ae60;
+  --page-w: 1320px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@page { size: A3 landscape; margin: 10mm; }
+
+/* ── HEADER ── */
+.poster-header {
+  background: var(--navy);
+  color: white;
+  padding: 24px 48px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.header-left h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  color: white;
+}
+.header-left .subtitle {
+  font-size: 12px;
+  color: #9dbcd4;
+  margin-top: 6px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+.header-right {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+.header-stat {
+  text-align: center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 10px 18px;
+}
+.header-stat .val {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--teal);
+  display: block;
+}
+.header-stat .lbl {
+  font-size: 10px;
+  color: #9dbcd4;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+.teal-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 50%, var(--coral) 100%);
+}
+
+/* ── LAYOUT ── */
+.poster-body {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 16px 24px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto auto;
+  gap: 14px;
+}
+
+/* Section cards */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+.card-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 10px 0 0 10px;
+}
+.accent-teal   { background: var(--teal); }
+.accent-gold   { background: var(--gold); }
+.accent-coral  { background: var(--coral); }
+.accent-navy   { background: var(--navy); }
+.accent-green  { background: var(--green); }
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  padding-left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-title .icon {
+  font-size: 13px;
+}
+
+/* KEY INSIGHT — full width */
+.key-insight {
+  grid-column: 1 / -1;
+  background: var(--navy);
+  color: white;
+  border-radius: 12px;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  border: none;
+}
+.ki-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.ki-headline {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: white;
+  max-width: 560px;
+}
+.ki-body {
+  font-size: 12px;
+  color: #9dbcd4;
+  line-height: 1.6;
+  max-width: 480px;
+  flex-shrink: 0;
+  width: 480px;
+}
+.ki-divider {
+  width: 1px;
+  height: 60px;
+  background: rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+
+/* Funnel chart */
+.funnel { margin: 6px 0; }
+.funnel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.funnel-bar-wrap {
+  flex: 1;
+  height: 28px;
+  background: #f0f4f8;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.funnel-bar {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: white;
+  white-space: nowrap;
+}
+.funnel-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 30px;
+  text-align: right;
+  color: var(--navy);
+}
+.funnel-lbl {
+  font-size: 10px;
+  color: var(--muted);
+  min-width: 80px;
+}
+
+/* Stats grid */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+}
+.stat-box {
+  background: var(--mint);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.stat-box.red  { background: #fdeaea; }
+.stat-box.gold { background: #fff8ee; }
+.stat-box.navy { background: #e8edf5; }
+.stat-box .sv {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  display: block;
+  color: var(--teal2);
+  line-height: 1;
+}
+.stat-box.red .sv  { color: var(--coral); }
+.stat-box.gold .sv { color: #c87d0a; }
+.stat-box.navy .sv { color: var(--navy); }
+.stat-box .sl {
+  font-size: 9.5px;
+  color: var(--slate);
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+/* Three-layer infographic */
+.layer-infographic {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 8px 0;
+}
+.layer-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  height: 62px;
+}
+.layer-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+  position: relative;
+}
+.layer-box.instagram { background: #fdeaea; border-radius: 8px 0 0 0; border-right: none; }
+.layer-box.apps      { background: #fff8ee; }
+.layer-box.community { background: var(--mint); border-radius: 0 8px 0 0; }
+.layer-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.layer-icon.ig  { background: var(--coral); color: white; }
+.layer-icon.app { background: var(--gold);  color: white; }
+.layer-icon.com { background: var(--teal);  color: white; }
+.layer-text h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.layer-text p {
+  font-size: 10px;
+  color: var(--slate);
+}
+.disconnect-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 28px;
+  gap: 8px;
+  background: #f8fafd;
+  border-left: 3px solid var(--coral);
+  border-right: 3px solid var(--teal);
+}
+.disconnect-badge {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--coral);
+  letter-spacing: 0.5px;
+  background: #fdeaea;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.rajyog-bridge {
+  background: var(--navy);
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  min-height: 52px;
+  gap: 12px;
+}
+.bridge-arrow {
+  color: var(--teal);
+  font-size: 18px;
+  font-weight: 700;
+}
+.bridge-text h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.bridge-text p {
+  font-size: 10px;
+  color: #9dbcd4;
+}
+
+/* Prevent long text from overflowing in flex children and allow wrapping */
+.bridge-text {
+  min-width: 0;
+}
+.bridge-text h4,
+.bridge-text p {
+  margin: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.bridge-arrow {
+  flex-shrink: 0;
+}
+
+/* Competitor radar area */
+.comp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+.comp-card {
+  background: #f8fafd;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.comp-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.comp-bars { display: flex; flex-direction: column; gap: 3px; }
+.comp-bar-row { display: flex; align-items: center; gap: 5px; }
+.comp-bar-lbl { font-size: 9px; color: var(--muted); min-width: 48px; }
+.comp-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: #e8edf5;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.comp-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--teal);
+}
+.comp-bar-fill.low  { background: var(--coral); }
+.comp-bar-fill.mid  { background: var(--gold); }
+.comp-bar-fill.high { background: var(--teal); }
+
+/* User journey diagram */
+.journey {
+  margin: 8px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.journey-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.journey-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+  width: 100%;
+}
+.journey-steps {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  flex-direction: column;
+}
+.jstep {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  flex-direction: column;
+}
+.jstep-box {
+  flex: 1;
+  text-align: center;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  width: 100%;
+  min-width: 0;
+}
+.jstep-arrow {
+  width: 2px;
+  height: 24px;
+  position: relative;
+  flex-shrink: 0;
+}
+.jstep-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top-width: 0;
+}
+.journey-row.current .jstep-box { background: #f0f4f8; color: var(--slate); }
+.journey-row.current .jstep-arrow { background: #d0dae6; }
+.journey-row.current .jstep-arrow::after { border-bottom-color: #d0dae6; }
+.journey-row.current .jstep-box.drop { background: #fdeaea; color: var(--coral); font-weight: 600; }
+.journey-row.rajyog .jstep-box { background: var(--mint); color: var(--teal2); }
+.journey-row.rajyog .jstep-arrow { background: var(--teal); }
+.journey-row.rajyog .jstep-arrow::after { border-bottom-color: var(--teal); }
+.journey-row.rajyog .jstep-box.outcome { background: var(--teal); color: white; font-weight: 600; }
+
+/* Hide arrows for last step */
+.jstep:last-child .jstep-arrow {
+  display: none;
+}
+
+/* Problem icons */
+.problem-list { display: flex; flex-direction: column; gap: 7px; margin: 6px 0; }
+.problem-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fdeaea;
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+.problem-icon {
+  width: 20px; height: 20px;
+  background: var(--coral);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  color: white;
+  font-weight: 700;
+}
+.problem-text strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  display: block;
+  color: var(--navy);
+}
+.problem-text span { font-size: 9.5px; color: var(--slate); }
+
+/* Takeaways */
+.takeaways {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.takeaway-card {
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.takeaway-card.t1 { background: #fdeaea; border: 1px solid #f5c0c0; }
+.takeaway-card.t2 { background: #fff8ee; border: 1px solid #f5dca0; }
+.takeaway-card.t3 { background: var(--mint); border: 1px solid #9adbd4; }
+.tk-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.t1 .tk-num { color: var(--coral); }
+.t2 .tk-num { color: var(--gold); }
+.t3 .tk-num { color: var(--teal); }
+.tk-content h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.tk-content p { font-size: 11px; color: var(--slate); line-height: 1.5; }
+
+/* Solution pillars */
+.pillars { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.pillar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mint);
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+.pillar-num {
+  width: 20px; height: 20px;
+  background: var(--teal);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.pillar-text strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  display: block;
+  color: var(--navy);
+}
+.pillar-text span { font-size: 9.5px; color: var(--slate); }
+
+/* Roadmap */
+.roadmap { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.roadmap-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f8fafd;
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+.roadmap-phase {
+  background: var(--navy);
+  color: white;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.roadmap-content strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--navy);
+  display: block;
+}
+.roadmap-content span { font-size: 9.5px; color: var(--muted); }
+
+/* Chart containers */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+}
+.chart-wrap canvas { display: block; }
+
+/* Fragmentation visual */
+.frag-vs {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  margin: 8px 0;
+}
+.frag-side {
+  flex: 1;
+  background: #f8fafd;
+  border-radius: 8px;
+  padding: 10px;
+}
+.frag-side h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+.frag-apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.frag-app {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 7px;
+  font-size: 9px;
+  color: var(--slate);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.frag-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.frag-unified {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 10px;
+  color: white;
+  flex: 1;
+}
+.frag-unified h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.unified-core {
+  background: var(--teal);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.unified-core strong {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: block;
+  color: white;
+}
+.unified-core span { font-size: 9px; color: rgba(255,255,255,0.75); }
+.unified-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+.utag {
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 9px;
+  color: rgba(255,255,255,0.8);
+}
+.vs-arrow {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 4px;
+  color: var(--muted);
+}
+.vs-arrow span { font-size: 20px; }
+.vs-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--coral);
+}
+
+/* Instagram evaluation bars */
+.eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.eval-col h4 {
+  font-size: 9.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.eval-col.wins h4 { background: #e6f7f0; color: var(--teal2); }
+.eval-col.fails h4 { background: #fdeaea; color: var(--coral); }
+.eval-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.eval-item span { font-size: 9.5px; color: var(--slate); flex: 1; }
+.eval-stars { display: flex; gap: 1px; }
+.star { width: 8px; height: 8px; border-radius: 1px; }
+.star.on  { background: var(--gold); }
+.star.off { background: #e0e7ef; }
+
+/* Accessibility table */
+.access-table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.access-table th {
+  background: var(--navy);
+  color: white;
+  font-size: 9.5px;
+  padding: 5px 8px;
+  text-align: left;
+  font-weight: 500;
+}
+.access-table td {
+  font-size: 9.5px;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--slate);
+}
+.access-table tr:nth-child(even) td { background: #f8fafd; }
+.badge {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 9px;
+  font-weight: 600;
+}
+.badge.red    { background: #fdeaea; color: var(--coral); }
+.badge.orange { background: #fff3e0; color: #c87d0a; }
+.badge.yellow { background: #fffde7; color: #9c7f00; }
+
+/* FOOTER */
+.poster-footer {
+  background: var(--navy);
+  color: #9dbcd4;
+  font-size: 10px;
+  padding: 10px 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+.poster-footer strong { color: var(--teal); }
+
+/* Column spans for grid */
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+
+/* Lit survey pills */
+.lit-pills { display: flex; flex-direction: column; gap: 5px; margin: 6px 0; }
+.lit-pill {
+  display: flex;
+  gap: 8px;
+  background: #f8fafd;
+  border-radius: 7px;
+  padding: 6px 10px;
+  align-items: flex-start;
+}
+.lit-pill-icon {
+  background: var(--navy);
+  color: var(--teal);
+  border-radius: 4px;
+  padding: 3px 5px;
+  font-size: 9px;
+  font-weight: 700;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+.lit-pill-body { font-size: 9.5px; color: var(--slate); line-height: 1.4; }
+.lit-pill-body strong { color: var(--navy); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="poster-header">
+  <div class="header-left">
+    <h1>Digital Fitness &amp; Wellness<br>Ecosystem Analysis</h1>
+    <div class="subtitle">INDIA MARKET STUDY</div>
+  </div>
+  <div class="header-right">
+    <div class="header-stat"><span class="val">$96B+</span><span class="lbl">Global market</span></div>
+    <div class="header-stat"><span class="val">78%</span><span class="lbl">App dropout in 90 days</span></div>
+    <div class="header-stat"><span class="val">340%</span><span class="lbl">India marathon growth</span></div>
+    <div class="header-stat"><span class="val">12%</span><span class="lbl">Health app usage vs 63% phones</span></div>
+  </div>
+</div>
+<div class="teal-stripe"></div>
+
+<!-- ══ BODY ══ -->
+<div class="poster-body">
+
+  <!-- ROW 1 -->
+
+  <!-- Col 1: Problem Statement -->
+  <div class="card">
+    <div class="card-accent accent-coral"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">⚠</span> PROBLEM STATEMENT</div>
+    <div class="problem-list">
+      <div class="problem-item">
+        <div class="problem-icon">1</div>
+        <div class="problem-text">
+          <strong>Retention crisis</strong>
+          <span>78% of users abandon apps within 90 days, aspiration collapses into inaction</span>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">2</div>
+        <div class="problem-text">
+          <strong>Ecosystem fragmentation</strong>
+          <span>Average user manages 5+ disconnected apps, data never talks to each other</span>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">3</div>
+        <div class="problem-text">
+          <strong>Personalization illusion</strong>
+          <span>AI claims ignore biomechanics, culture, and real life complexity</span>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">4</div>
+        <div class="problem-text">
+          <strong>The accessibility gap</strong>
+          <span>Rural, elderly, non-English users face exclusion by design</span>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">5</div>
+        <div class="problem-text">
+          <strong>Wellness as status symbol</strong>
+          <span>Boutique culture alienates the mass market that needs it most</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Col 2: Retention Funnel -->
+  <div class="card">
+    <div class="card-accent accent-coral"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">📉</span> THE RETENTION CRISIS —> FUNNEL</div>
+    <div class="funnel">
+      <div class="funnel-row">
+        <div class="funnel-lbl">Downloads app</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:100%;background:#3d4f63;">100 users</div>
+        </div>
+        <div class="funnel-val">100</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-lbl">Active week 1</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:72%;background:#f5a623;">Active initially</div>
+        </div>
+        <div class="funnel-val">72</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-lbl">Month 1</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:48%;background:#f5a623;">Still using</div>
+        </div>
+        <div class="funnel-val">48</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-lbl">Month 3</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:22%;background:#e84545;color:black;">Active users</div>
+        </div>
+        <div class="funnel-val" style="color:var(--coral);font-weight:800;">22</div>
+      </div>
+      <div class="funnel-row">
+        <div class="funnel-lbl">Paying tier</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:8%;background:#e84545;"></div>
+        </div>
+        <div class="funnel-val" style="color:var(--coral);font-weight:800;">8</div>
+      </div>
+    </div>
+    <div style="font-size:9.5px;color:var(--muted);margin-top:4px;font-style:italic;">
+      Many fitness apps are ultimately designed around retaining subscriptions, which <strong style="color:var(--coral)">does not always align</strong> with long-term user outcomes.
+    </div>
+    <div class="stats-row" style="margin-top:10px;">
+      <div class="stat-box red"><span class="sv">78%</span><span class="sl">Drop before day 90</span></div>
+      <div class="stat-box gold"><span class="sv">$50</span><span class="sl">Avg monthly spend across apps</span></div>
+      <div class="stat-box navy"><span class="sv">5+</span><span class="sl">Disconnected apps per user</span></div>
+    </div>
+  </div>
+
+  <!-- Col 3: Instagram 3-Layer Ecosystem -->
+  <div class="card">
+    <div class="card-accent accent-navy"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">⚡</span> THE FITNESS ECOSYSTEM —> 3 LAYERS</div>
+    <div class="layer-infographic">
+      <div class="layer-row">
+        <div class="layer-box instagram">
+          <div class="layer-icon ig">📸</div>
+          <div class="layer-text">
+            <h4>Instagram (Inspiration Layer)</h4>
+            <p>Aspiration · Identity · Event discovery · Social proof</p>
+          </div>
+        </div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-box apps">
+          <div class="layer-icon app">📱</div>
+          <div class="layer-text">
+            <h4>Apps (Tracking Layer)</h4>
+            <p>Structure · Data · Progression · Logging</p>
+          </div>
+        </div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-box community">
+          <div class="layer-icon com">👥</div>
+          <div class="layer-text">
+            <h4>Communities (Accountability Layer)</h4>
+            <p>Ritual · Presence · Belonging · Run clubs</p>
+          </div>
+        </div>
+      </div>
+      <div class="disconnect-row">
+        <div class="disconnect-badge">✕ DISCONNECTED (no platform integrates all three)</div>
+      </div>
+      <div class="rajyog-bridge">
+        <div class="bridge-arrow">→</div>
+        <div class="bridge-text">
+          <h4>Rajyog integrates all three layers into one ecosystem</h4>
+          <p>Inspiration + Tracking + Accountability —> unified and bidirectional</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Key Insight Full-Width -->
+  <div class="key-insight">
+    <div style="flex:1">
+      <div class="ki-label">⚡ KEY INSIGHT &amp; THESIS</div>
+      <div class="ki-headline">Digital fitness has expanded rapidly, but many platforms still remain fragmented, expensive, or difficult for large sections of users to sustain long term.</div>
+    </div>
+    <div class="ki-divider"></div>
+    <div class="ki-body">
+      <strong style="color:var(--teal);font-size:11px;">Instagram = Inspiration &nbsp; · &nbsp; Apps = Tracking &nbsp; · &nbsp; Communities = Engagement</strong><br><br>
+      No single platform today integrates all three. Fitness habits are influenced by routine, social environment, motivation, and accountability; not just individual discipline. Technology can support healthier habits, but long term consistency still depends heavily on people and environment. Rajyog's opportunity is to build the bridge that doesn't exist.
+    </div>
+  </div>
+
+  <!-- ROW 3 -->
+
+  <!-- Col 1: Market Growth Chart -->
+  <div class="card">
+    <div class="card-accent accent-teal"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">📈</span> INDIA FITNESS MARKET GROWTH</div>
+    <div class="chart-wrap" style="height:150px">
+      <canvas id="growthChart" role="img" aria-label="Line chart showing India marathon participation growth from 2019 to 2024">Marathon participation grew 340% from 2019 to 2024.</canvas>
+    </div>
+    <div class="stats-row" style="margin-top:8px">
+      <div class="stat-box"><span class="sv">55K</span><span class="sl">Mumbai Marathon 2024</span></div>
+      <div class="stat-box"><span class="sv">48h</span><span class="sl">HYROX Mumbai sold out</span></div>
+      <div class="stat-box"><span class="sv">68%</span><span class="sl">First-timers via social media</span></div>
+    </div>
+  </div>
+
+  <!-- Col 2: Instagram Evaluation -->
+  <div class="card">
+    <div class="card-accent accent-gold"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">⚖</span> INSTAGRAM'S FITNESS CAPTURE | CRITICAL EVAL</div>
+    <div class="eval-grid">
+      <div class="eval-col wins">
+        <h4>✓ Where Instagram wins</h4>
+        <div class="eval-item">
+          <span>Aspiration &amp; desire</span>
+          <div class="eval-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div>
+          </div>
+        </div>
+        <div class="eval-item">
+          <span>Event discovery</span>
+          <div class="eval-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star off"></div>
+          </div>
+        </div>
+        <div class="eval-item">
+          <span>Identity formation</span>
+          <div class="eval-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star off"></div>
+          </div>
+        </div>
+        <div class="eval-item">
+          <span>Social proof</span>
+          <div class="eval-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star off"></div>
+          </div>
+        </div>
+      </div>
+      <div class="eval-col fails">
+        <h4>✕ Where Instagram fails</h4>
+        <div class="eval-item">
+          <span>Training methodology</span>
+          <div class="eval-stars">
+            <div class="star on" style="background:var(--coral)"></div><div class="star off"></div><div class="star off"></div><div class="star off"></div><div class="star off"></div>
+          </div>
+        </div>
+        <div class="eval-item">
+          <span>Long term habits</span>
+          <div class="eval-stars">
+            <div class="star on" style="background:var(--coral)"></div><div class="star on" style="background:var(--coral)"></div><div class="star off"></div><div class="star off"></div><div class="star off"></div>
+          </div>
+        </div>
+        <div class="eval-item">
+          <span>Injury prevention</span>
+          <div class="eval-stars">
+            <div class="star on" style="background:var(--coral)"></div><div class="star off"></div><div class="star off"></div><div class="star off"></div><div class="star off"></div>
+          </div>
+        </div>
+        <div class="eval-item">
+          <span>Deep community</span>
+          <div class="eval-stars">
+            <div class="star on" style="background:var(--coral)"></div><div class="star on" style="background:var(--coral)"></div><div class="star off"></div><div class="star off"></div><div class="star off"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="background:#fff8ee;border-radius:7px;padding:8px 10px;margin-top:4px;font-size:9.5px;color:#7a5a0a;font-style:italic;border-left:3px solid var(--gold);">
+      "Instagram is effective at creating aspiration and visibility, but much weaker at supporting long term habit formation."
+    </div>
+  </div>
+
+  <!-- Col 3: App Fragmentation vs Rajyog -->
+  <div class="card">
+    <div class="card-accent accent-teal"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">🔗</span> FRAGMENTATION vs INTEGRATION</div>
+    <div class="frag-vs">
+      <div class="frag-side">
+        <h4 style="color:var(--coral)">✕ Current reality</h4>
+        <div class="frag-apps">
+          <div class="frag-app"><div class="frag-dot" style="background:#fc5c7d"></div>MyFitnessPal</div>
+          <div class="frag-app"><div class="frag-dot" style="background:#fc4c02"></div>Strava</div>
+          <div class="frag-app"><div class="frag-dot" style="background:#3ab8ff"></div>Headspace</div>
+          <div class="frag-app"><div class="frag-dot" style="background:#27ae60"></div>Fitbod</div>
+          <div class="frag-app"><div class="frag-dot" style="background:#4285f4"></div>Google Fit</div>
+          <div class="frag-app"><div class="frag-dot" style="background:#7c3aed"></div>Oura Ring</div>
+        </div>
+        <div style="font-size:9px;color:var(--coral);margin-top:6px;text-align:center;font-weight:600;">No data flows between them</div>
+      </div>
+      <div class="vs-arrow">
+        <span>→</span>
+        <div class="vs-label">VS</div>
+      </div>
+      <div class="frag-unified">
+        <h4>✓ Rajyog vision</h4>
+        <div class="unified-core">
+          <strong>RAJYOG</strong>
+          <span>A more connected wellness ecosystem</span>
+        </div>
+        <div class="unified-tags">
+          <span class="utag">Fitness</span>
+          <span class="utag">Nutrition</span>
+          <span class="utag">Mental wellness</span>
+          <span class="utag">Community</span>
+          <span class="utag">Healthcare</span>
+          <span class="utag">Sleep</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 4 -->
+
+  <!-- Col 1: User Journey -->
+  <div class="card">
+    <div class="card-accent accent-coral"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">🗺</span> USER JOURNEY | CURRENT vs RAJYOG</div>
+    <div class="journey">
+      <div class="journey-row current">
+        <div class="journey-label">❌ TODAY</div>
+        <div class="journey-steps">
+          <div class="jstep"><div class="jstep-box">Instagram</div><div class="jstep-arrow"></div></div>
+          <div class="jstep"><div class="jstep-box">Downloads app</div><div class="jstep-arrow"></div></div>
+          <div class="jstep"><div class="jstep-box">Logs 2 weeks</div><div class="jstep-arrow"></div></div>
+          <div class="jstep"><div class="jstep-box drop">Drops out ✕</div></div>
+        </div>
+      </div>
+      <div class="journey-row rajyog">
+        <div class="journey-label">✓ RAJYOG</div>
+        <div class="journey-steps">
+          <div class="jstep"><div class="jstep-box">Discovery</div><div class="jstep-arrow"></div></div>
+          <div class="jstep"><div class="jstep-box">Plan + community</div><div class="jstep-arrow"></div></div>
+          <div class="jstep"><div class="jstep-box">Accountability</div><div class="jstep-arrow"></div></div>
+          <div class="jstep"><div class="jstep-box outcome">Consistency ✓</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Competitor bars mini -->
+    <div class="card-title" style="padding-left:0"><span class="icon">🏆</span> COMPETITOR GAPS (key dimensions)</div>
+    <div class="chart-wrap" style="height:130px;">
+      <canvas id="compChart" role="img" aria-label="Horizontal bar chart comparing competitor apps across tracking, community, coaching, holistic, and accessible dimensions">No competitor scores high on all five dimensions.</canvas>
+    </div>
+  </div>
+
+  <!-- Col 2: Literature + Accessibility -->
+  <div class="card">
+    <div class="card-accent accent-gold"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">📚</span> RESEARCH EVIDENCE</div>
+    <div class="lit-pills">
+      <div class="lit-pill">
+        <div class="lit-pill-icon">AI</div>
+        <div class="lit-pill-body"><strong>81% accuracy</strong> in hybrid ML workout recommendations, but cold start unsolved for new users</div>
+      </div>
+      <div class="lit-pill">
+        <div class="lit-pill-icon">⌚</div>
+        <div class="lit-pill-body">Wearables add <strong>+1,850 steps/day</strong> initially, then decays to 600 by month 12 without human coaching</div>
+      </div>
+      <div class="lit-pill">
+        <div class="lit-pill-icon">🧘</div>
+        <div class="lit-pill-body">12 week yoga reduces anxiety by <strong>31%</strong>. Home apps deliver ~40% of inperson benefit (JAMA, 2023)</div>
+      </div>
+      <div class="lit-pill">
+        <div class="lit-pill-icon">👥</div>
+        <div class="lit-pill-body">Each friend on same app = <strong>+0.4 workouts/week</strong>. Group challenges are 3.2× more effective than solo</div>
+      </div>
+      <div class="lit-pill">
+        <div class="lit-pill-icon">IN</div>
+        <div class="lit-pill-body">India: 63% smartphone penetration but only <strong>12% use health apps</strong>. This shows a 5× gap = massive opportunity</div>
+      </div>
+    </div>
+
+    <div class="card-title" style="padding-left:0;margin-top:10px"><span class="icon">🌐</span> ACCESSIBILITY GAPS</div>
+    <table class="access-table">
+      <tr><th>Segment</th><th>Barrier</th><th>Severity</th></tr>
+      <tr><td>Rural users</td><td>Data costs + low storage</td><td><span class="badge red">Critical</span></td></tr>
+      <tr><td>Elderly 60+</td><td>Complex UI, no voice mode</td><td><span class="badge red">Critical</span></td></tr>
+      <tr><td>Non English</td><td>90% apps English only</td><td><span class="badge orange">High</span></td></tr>
+      <tr><td>Budget tier</td><td>No quality app ₹300 to ₹500/mo</td><td><span class="badge orange">High</span></td></tr>
+      <tr><td>Beginners</td><td>No bridge aspiration→habit</td><td><span class="badge yellow">Medium</span></td></tr>
+    </table>
+  </div>
+
+  <!-- Col 3: Solution + Roadmap -->
+  <div class="card">
+    <div class="card-accent accent-green"></div>
+    <div class="card-title" style="padding-left:14px"><span class="icon">✦</span> RAJYOG | PROPOSED SOLUTION</div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">1</div>
+        <div class="pillar-text">
+          <strong>True integration</strong>
+          <span>Sleep → nutrition → workout → recovery. Data flows bidirectionally across all health domains</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">2</div>
+        <div class="pillar-text">
+          <strong>Community as infrastructure</strong>
+          <span>Run club discovery, digital coordination, group training, accountability pods, not just a feature</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">3</div>
+        <div class="pillar-text">
+          <strong>Radical accessibility</strong>
+          <span>Free tier + ₹399/mo premium · 12 Indian languages · offline mode · elderly friendly UI</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">4</div>
+        <div class="pillar-text">
+          <strong>AI as coach (not replacement)</strong>
+          <span>AI handles scale and routine optimisation; humans handle nuance and empathy</span>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">5</div>
+        <div class="pillar-text">
+          <strong>Healthcare bridge</strong>
+          <span>Insurer partnerships · physiotherapy integration · doctor dashboards · corporate B2B</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-title" style="padding-left:0;margin-top:10px"><span class="icon">🗓</span> LAUNCH ROADMAP</div>
+    <div class="roadmap">
+      <div class="roadmap-step">
+        <div class="roadmap-phase">Mo 1–6</div>
+        <div class="roadmap-content">
+          <strong>Phase 1 | Mumbai single city depth</strong>
+          <span>10 run clubs · 5 yoga studios · Target: 10K active users, 3K paid</span>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-phase">Mo 7–12</div>
+        <div class="roadmap-content">
+          <strong>Phase 2 | Metro expansion (BLR · DEL · HYD · PNE)</strong>
+          <span>Replicate playbook · Target: 100K active users, 25K paid</span>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-phase">Year 2</div>
+        <div class="roadmap-content">
+          <strong>Phase 3 | Tier 2 cities</strong>
+          <span>Ahmedabad · Jaipur · Kochi · Indore · Target: 500K active</span>
+        </div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-phase">Year 3</div>
+        <div class="roadmap-content">
+          <strong>Phase 4 | Rural outreach via WhatsApp/SMS</strong>
+          <span>Schools · Panchayats · Free tier funded by urban subscriptions</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 5: 3 Key Takeaways Full Width -->
+  <div class="takeaways">
+    <div class="takeaway-card t1">
+      <div class="tk-num">01</div>
+      <div class="tk-content">
+        <h3>Why community improves long term consistency</h3>
+        <p>Run clubs with no apps consistently outperform app based platforms in retention and real outcomes. Humans need presence, accountability, and shared identity  things technology alone can't replicate. Community and accountability appear to be the strongest drivers of long term retention.</p>
+      </div>
+    </div>
+    <div class="takeaway-card t2">
+      <div class="tk-num">02</div>
+      <div class="tk-content">
+        <h3>The problem with disconnected wellness platforms</h3>
+        <p>Life is holistic. Stress, sleep, nutrition, and fitness are inseparable. Most users eventually end up juggling multiple apps for different parts of wellness, which becomes difficult to maintain consistently. A platform that unifies the entire wellness journey has a real advantage.</p>
+      </div>
+    </div>
+    <div class="takeaway-card t3">
+      <div class="tk-num">03</div>
+      <div class="tk-content">
+        <h3>Why accessibility matters more than advanced features</h3>
+        <p>An accessible app reaching 80% of users achieves more real health impact than a perfect app reaching 5%. India's wellness future needs to be built for India, in its languages, at its price points, and for its culture.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end poster-body -->
+
+<div class="poster-footer">
+  <span>India's wellness future should be built here, for here. Fitness is a practice to embody, together.</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+/* Growth Line Chart */
+const gCtx = document.getElementById('growthChart').getContext('2d');
+new Chart(gCtx, {
+  type: 'line',
+  data: {
+    labels: ['2019','2020','2021','2022','2023','2024'],
+    datasets: [
+      {
+        label: 'Mumbai Marathon (runners)',
+        data: [28000,12000,18000,35000,46000,55000],
+        borderColor: '#00c2b2',
+        backgroundColor: 'rgba(0,194,178,0.08)',
+        tension: 0.4, fill: true,
+        pointBackgroundColor: '#00c2b2', pointRadius: 3, borderWidth: 2,
+        borderDash: []
+      },
+      {
+        label: 'Delhi Half Marathon',
+        data: [18000,8000,14000,25000,34000,40000],
+        borderColor: '#f5a623',
+        backgroundColor: 'rgba(245,166,35,0.04)',
+        tension: 0.4, fill: false,
+        pointBackgroundColor: '#f5a623', pointRadius: 3, borderWidth: 2,
+        borderDash: [4,3]
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: true, position: 'top',
+        labels: { font: { size: 9 }, boxWidth: 10, padding: 8 }
+      },
+      tooltip: { enabled: true }
+    },
+    scales: {
+      x: { ticks: { font: { size: 9 } }, grid: { color: 'rgba(0,0,0,0.05)' } },
+      y: {
+        ticks: { font: { size: 9 }, callback: v => v >= 1000 ? (v/1000).toFixed(0)+'K' : v },
+        grid: { color: 'rgba(0,0,0,0.05)' }
+      }
+    }
+  }
+});
+
+/* Competitor Horizontal Bar */
+const cCtx = document.getElementById('compChart').getContext('2d');
+new Chart(cCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Tracking','Community','Coaching','Holistic','Accessible'],
+    datasets: [
+      { label: 'Strava',       data: [5,5,2,1,2], backgroundColor: 'rgba(252,76,2,0.7)',    borderRadius: 3 },
+      { label: 'Cult.fit',     data: [3,3,4,5,2], backgroundColor: 'rgba(61,79,99,0.7)',    borderRadius: 3 },
+      { label: 'MyFitnessPal', data: [5,1,1,1,3], backgroundColor: 'rgba(245,166,35,0.7)',  borderRadius: 3 },
+      { label: 'Headspace',    data: [1,1,3,2,2], backgroundColor: 'rgba(124,58,237,0.7)',  borderRadius: 3 },
+      { label: 'Rajyog (goal)',data: [5,5,5,5,5], backgroundColor: 'rgba(0,194,178,0.85)',  borderRadius: 3 },
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { font: { size: 8 }, boxWidth: 8, padding: 6 } }
+    },
+    scales: {
+      x: {
+        max: 5,
+        ticks: { font: { size: 8 }, stepSize: 1 },
+        grid: { color: 'rgba(0,0,0,0.05)' }
+      },
+      y: {
+        ticks: { font: { size: 9 } },
+        grid: { display: false }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
